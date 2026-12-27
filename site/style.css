@@ -92,16 +92,21 @@ nav a{position:relative;display:inline-flex;align-items:center;min-height:2.75re
 /* Перший екран */
 .hero,.more-bg,.skills,.education,.contact{position:relative;isolation:isolate;overflow:clip}
 .hero{background:var(--blush)}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(40px,6vw,110px);align-items:center;min-height:100svh;padding-block:7rem 4rem}
-.hero-text{container-type:inline-size}
-h1{font-size:clamp(3rem,min(18.6cqi,15.5svh),10.5rem);line-height:.98;letter-spacing:-.015em}
+/* розміри рахуються і від ширини, і від висоти екрана:
+   --ph ширина фото, --f розмір імені (найдовше слово займає 5.36 розміру шрифту) */
+.hero-grid{
+  --w:min(95rem,100vw - 1rem - clamp(40px,6vw,120px)); --g:clamp(40px,5.5vw,100px); --o:clamp(12px,1.3vw,22px);
+  --ph:max(13rem,min(40vw,(100svh - 10.5rem)*.75,43rem));
+  --f:clamp(3rem,min((var(--w) - var(--ph) - var(--g) - var(--o))/5.36,15svh),11rem);
+  display:grid;grid-template-columns:auto auto;justify-content:space-evenly;column-gap:var(--g);align-items:center;min-height:100svh;padding-block:6.25rem 2.75rem}
+h1{font-size:var(--f);line-height:.98;letter-spacing:-.015em}
 h1 span{display:block}
-.lead{margin-top:clamp(1.5rem,3.4svh,2.5rem);font-size:clamp(1.125rem,1.35vw,1.45rem);max-width:38ch;line-height:1.5;text-wrap:balance}
+.lead{margin-top:clamp(.9rem,2.6svh,2.2rem);font-size:clamp(1.0625rem,min(1.35vw,2.3svh),1.45rem);max-width:38ch;line-height:1.5;text-wrap:balance}
 /* опис і картка рівно такої ширини, як ім'я */
 .col{width:fit-content;max-width:100%}
 .col .lead,.card{width:0;min-width:100%;max-width:none}
 .col .lead{text-wrap:pretty}
-.card{container-type:inline-size;margin-top:clamp(1.1rem,2.6svh,1.9rem);border-radius:1.1rem;background:var(--hero-card);overflow:hidden;box-shadow:0 1rem 2.5rem -1.6rem #43252f80}
+.card{container-type:inline-size;margin-top:clamp(1rem,2.4svh,1.9rem);border-radius:1.1rem;background:var(--hero-card);overflow:hidden;box-shadow:0 1rem 2.5rem -1.6rem #43252f80}
 .card dl{display:grid;margin:0;border:0;padding:.7rem 1.4rem}
 .card dl div{display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:baseline;gap:1rem;padding:.3rem 0;border:0}
 .card dt{font:400 1rem/1.4 Onest,sans-serif;color:var(--soft)}
@@ -110,9 +115,14 @@ h1 span{display:block}
   .card dl{grid-template-columns:auto auto;gap:0 1.5rem}
   .card dl div{display:block}.card dt{font-size:.9375rem;line-height:1.25}.card dd{text-align:left}
 }
+@container (min-width:28rem){
+  .card dl{padding:.6rem 1rem;grid-template-columns:auto 1fr;gap:0 1.1rem}
+  .card dl div{display:flex;gap:.5rem}.card dt,.card dd{font-size:.875rem;line-height:1.4;white-space:nowrap}.card dd{text-align:right}
+}
+@container (min-width:32.5rem){.card dl{padding-inline:1.25rem;gap:0 1.75rem}.card dt,.card dd{font-size:.9375rem}}
 @container (min-width:39rem){
   .card dl{grid-template-columns:.62fr 1fr;gap:0 2.75rem}
-  .card dl div{display:flex}.card dt{font-size:1.0625rem;line-height:1.4}.card dd{text-align:right}
+  .card dl div{display:flex}.card dt,.card dd{font-size:1.0625rem}
 }
 .card p{display:grid;grid-template-columns:1fr 1fr;max-width:none}
 .card a{display:flex;align-items:center;justify-content:center;gap:.6rem;min-height:3rem;font-weight:600;text-decoration:none;background:var(--berry);color:#fff;transition:background-color .2s}
@@ -122,15 +132,15 @@ h1 span{display:block}
 .card a:focus-visible{outline-offset:-5px;outline-color:currentColor}
 .card svg{width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 /* фото цілком 3:4, за ним тонкий зсунутий контур */
-.portrait{--o:clamp(12px,1.3vw,22px);position:relative;margin:0 var(--o) var(--o) 0}
-.portrait img{display:block;width:min(42vw,(100svh - 13rem)*.75);min-width:18rem;height:auto;aspect-ratio:3/4;border-radius:4px;background:#b9aca6}
+.portrait{position:relative;margin:0 var(--o) var(--o) 0}
+.portrait img{display:block;width:var(--ph);height:auto;aspect-ratio:3/4;border-radius:4px;background:#b9aca6}
 .portrait::before{content:"";position:absolute;inset:0;z-index:-1;border:1.5px solid var(--rose);border-radius:4px;transform:translate(var(--o),var(--o))}
 .js .portrait::before{animation:offset 1.6s .3s var(--ease) both}
 @keyframes offset{from{transform:none}}
 
 /* Проєкти */
 .projects{--gap:clamp(3.5rem,6.5vw,6.25rem);padding-top:var(--gap)}
-.project{margin-top:var(--gap);padding-block:clamp(3.25rem,7vw,6rem)}
+.project{margin-top:var(--gap);padding-block:clamp(2.75rem,min(7vw,9svh),6rem)}
 .fin{margin-top:0;background:var(--pistachio)}
 .dorm{background:var(--plum);color:#fbeeee}
 .dorm :focus-visible{outline-color:#f6dfa8}
@@ -141,7 +151,8 @@ h1 span{display:block}
 .stack{font-size:0.9375rem;opacity:.86}
 .links{display:flex;flex-wrap:wrap;gap:0.625rem 1.625rem;padding-top:0.5rem}
 .scene{display:grid;gap:1.375rem}
-.house{position:relative}
+/* будинок разом з ролями вміщується по висоті екрана */
+.house{position:relative;width:min(100%,max(19rem,100svh - 21rem)*1.18);margin-inline:auto}
 #building{display:block;width:100%;height:auto}
 .glass{fill:#5b3945;transition:fill .45s}
 .on .glass{fill:#f6dfa8}
@@ -187,7 +198,7 @@ h1 span{display:block}
 .more-bg{background:var(--powder)}
 
 /* Навички */
-.skills{background:var(--blush);padding-block:clamp(4.5rem,9vw,7.5rem);overflow:clip}
+.skills{background:var(--blush);padding-block:clamp(3.5rem,min(9vw,10svh),7.5rem);overflow:clip}
 .ribbons{display:grid;gap:1.125rem;margin-block:2.75rem 2.5rem}
 .ribbon{--t:2.75rem;color:var(--dark);display:grid;grid-template-columns:minmax(0,16.875rem) minmax(0,1fr);gap:4px 1.75rem;align-items:center;padding:1.375rem calc(var(--t) + 1.875rem) 1.375rem max(clamp(1.25rem,3vw,3.75rem),(100vw - 95rem)/2);
   clip-path:polygon(0 0,100% 0,calc(100% - var(--t)) 50%,100% 100%,0 100%);transition:clip-path 1.3s var(--ease)}
@@ -312,8 +323,7 @@ footer a{padding-block:0.625rem}
   .dream-text{padding-top:4.5rem}
   .dream-text h2{max-width:none}.dream-text p{margin-top:1rem;max-width:30ch}
   .map text{font-size:30px}
-  .hero-grid{grid-template-columns:minmax(0,1fr);gap:3.25rem;padding-block:7rem 4rem;min-height:0}
-  h1{font-size:clamp(2.8rem,18.6cqi,8rem)}
+  .hero-grid{--f:clamp(2.6rem,(100vw - 40px)/5.5,8rem);grid-template-columns:minmax(0,1fr);justify-content:stretch;row-gap:3.25rem;padding-block:7rem 4rem;min-height:0}
   .lead{margin-top:1.5rem}
   .portrait{justify-self:center;width:min(100% - var(--o),35rem)}
   .portrait img{width:100%;min-width:0}
@@ -346,10 +356,11 @@ footer a{padding-block:0.625rem}
   .dream-text p{max-width:34ch}
 }
 
-/* низький екран ноутбука: кнопки мають бути видно одразу */
-@media(min-width:821px) and (max-height:780px){
-  h1{font-size:clamp(3rem,min(18.6cqi,13svh),10.5rem)}
-  .hero-grid{padding-block:5.75rem 2rem}
-  .lead{margin-top:1.1rem}
-  .portrait img{width:min(42vw,(100svh - 10rem)*.75)}
+
+/* низькі ноутбуки: усе, включно з кнопками, вміщується на перший екран */
+@media(min-width:821px) and (max-height:670px){
+  .hero-grid{--f:clamp(3rem,min((var(--w) - var(--ph) - var(--g) - var(--o))/5.36,14.5svh),11rem);--ph:max(13rem,min(40vw,(100svh - 8.5rem)*.75));padding-block:5.4rem 1.6rem}
+  .lead{margin-top:.8rem;font-size:1rem;line-height:1.4}
+  .card{margin-top:.8rem}.card dl{padding-block:.45rem}.card dl div{padding-block:.2rem}.card a{min-height:2.75rem}
 }
+@media(min-width:1081px){.note{right:-6.5rem}}

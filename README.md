@@ -1,37 +1,26 @@
-# Сайт-резюме Анастасії Лупашиної
+# Анастасія Лупашина
 
-Чистий HTML, CSS і JavaScript. Без бекенду й без залежностей.
+Привіт! Це мій сайт-візитка: [anastasiia-lupashyna.vercel.app](https://anastasiia-lupashyna.vercel.app/)
 
-## Як викласти на Vercel
+Я зробила його, щоб знайти роботу і зібрати в одному місці свої проєкти, навички та контакти. Там же можна завантажити моє резюме українською або англійською.
 
-1. Створи репозиторій на GitHub і завантаж туди вміст цієї папки.
-2. На vercel.com натисни Add New, Project і вибери цей репозиторій.
-3. Натисни Deploy. Налаштування вже є у `vercel.json`.
+## Про мене
 
-Адреса сайту сама потрапляє в canonical, Open Graph і sitemap.
-Після підключення власного домену зроби Redeploy, щоб адреса оновилась.
+Я фулстек-розробниця з Чернігова. Закінчила бакалаврат з інженерії програмного забезпечення в Житомирській політехніці з червоним дипломом, зараз навчаюся там на магістратурі.
 
-На іншому хостингу: `SITE_URL=https://твій-домен node build.mjs`, потім виклади папку `dist`.
+Найбільше пишу на TypeScript: бекенд на Nest.js, фронтенд на Next.js та React. Працюю з PostgreSQL, MySQL і MongoDB.
 
-Після запуску додай сайт у Google Search Console і надішли `sitemap.xml`.
+## Мої проєкти
 
-## Де що лежить
+- [WebDorm](https://github.com/Anastasiialup/WebDorm) - система управління студентським гуртожитком, моя дипломна робота
+- [FinManager](https://github.com/Anastasiialup/Fin-Manager) - фінансовий планувальник, [відкрити сайт](https://fin-manager-sooty.vercel.app/)
 
-- `site/index.html` - тексти, посилання, SEO
-- `site/style.css` - кольори денної та вечірньої версій (на початку файлу) та стилі
-- `site/main.js` - шапка, день і вечір, гуртожиток, скарбничка, кімната з хобі, мапа мрій
-- тексти хобі й мрій: розділи `room` і `dream` у `site/index.html`
-- `site/img` - фото у трьох розмірах і картинка для соцмереж
+## Шукаю роботу
 
-## Як змінити резюме
+Віддалено, повна чи часткова зайнятість або стажування. Англійська B2, можу почати за тиждень.
 
-Тексти лежать у `cv/cv-uk.html` і `cv/cv-en.html`. Відкрий файл у Chrome, натисни Друк, Зберегти як PDF,
-увімкни фон і збережи в `site/cv` під тією самою назвою.
+- Пошта: anastasiialupashyna@gmail.com
+- Telegram: [@damn_dich](https://t.me/damn_dich)
+- LinkedIn: [anastasiialupashyna](https://www.linkedin.com/in/anastasiialupashyna/)
 
-## Як додати скріншоти проєктів
-
-Збережи їх у WebP шириною до 1400 px у `site/img` і встав у блок `project-text`:
-
-```html
-<img src="img/webdorm.webp" width="1400" height="875" loading="lazy" decoding="async" alt="Кабінет студента у WebDorm" style="width:100%;height:auto;border-radius:12px">
-```
+Сайт написаний на HTML, CSS і JavaScript без фреймворків.
