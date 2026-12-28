@@ -1,3 +1,5 @@
+<img src="site/favicon.svg" width="112" alt="Мій логотип: літера А з бантиком">
+
 # Анастасія Лупашина
 
 Привіт! Це мій сайт-візитка: [anastasiia-lupashyna.vercel.app](https://anastasiia-lupashyna.vercel.app/)

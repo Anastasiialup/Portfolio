@@ -23,7 +23,7 @@ for (const uk of Object.keys(dict).sort((a, b) => b.length - a.length)) {
 const left = en.split('\n').find(l => /[а-яіїєґ]/i.test(l));
 if (left) throw new Error(`Немає англійського перекладу: ${left.trim().slice(0, 160)}`);
 en = en.replace(/\u0001(\d+)\u0002/g, (_, i) => marks[i])
-  .replace(/((?:href|src)="|srcset="|, )(img\/|cv\/|main\.js|favicon\.svg|site\.webmanifest|fonts\/)/g, '$1../$2');
+  .replace(/((?:href|src)="|srcset="|, )(img\/|cv\/|main\.js|favicon\.(?:svg|ico)|site\.webmanifest|fonts\/)/g, '$1../$2');
 
 const finish = (html, styles) => {
   html = html.replace('<link rel="stylesheet" href="style.css">', () => `<style>\n${styles}</style>`);
