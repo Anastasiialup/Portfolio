@@ -3,6 +3,19 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const NS = 'http://www.w3.org/2000/svg';
 
+/* Тексти, які змінює скрипт, двома мовами */
+const T = document.documentElement.lang === 'en' ? {
+  notes: ['Your housing application is approved', 'Common room booked for 18:00', 'New request: leaking tap', 'Monthly debts imported', 'New dormitory created'],
+  full: 'Goal reached. Empty the jar to start again', done: 'Goal reached!', start: 'Buy something to start saving',
+  saved: (p, up, r) => `${p} rounded up to ${up}, ${r} UAH went into the jar`,
+  copy: 'Copy email', copied: 'Copied', selected: 'Email selected'
+} : {
+  notes: ['Заявку на поселення схвалено', 'Спільну кімнату заброньовано на 18:00', 'Нова заявка: протікає кран', 'Борги за місяць імпортовано', 'Створено новий гуртожиток'],
+  full: 'Ціль зібрано. Можна спорожнити й почати знову', done: 'Ціль зібрано!', start: 'Купи щось, щоб почати збирати',
+  saved: (p, up, r) => `${p} округлили до ${up}, у скарбничку пішло ${r} грн`,
+  copy: 'Скопіювати пошту', copied: 'Скопійовано', selected: 'Пошту виділено'
+};
+
 /* ---------- Шапка: ховається донизу, з'являється догори, підсвічує розділ ---------- */
 {
   const top = $('#top'), burger = $('#burger'), ind = $('.ind'), bar = $('.progress'), links = $$('nav a');
@@ -20,6 +33,7 @@ const NS = 'http://www.w3.org/2000/svg';
     const a = links.find(l => l.hash === '#' + e.target.id);
     if (e.isIntersecting) current = a; else if (current === a) current = null;
     links.forEach(l => l === current ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'));
+    $('#lang').hash = current ? current.hash : ''; // інша мова відкриється на тому ж розділі
     move(current);
   }), { rootMargin: '-45% 0px -54% 0px' });
   links.forEach(a => io.observe($(a.hash)));
@@ -126,7 +140,7 @@ const NS = 'http://www.w3.org/2000/svg';
     h += `<g class="lit-part" data-r="${r}" transform="translate(${wx} ${wy})"><rect class="frame" x="-3" y="-3" width="52" height="54" rx="4"/><rect class="glass" width="46" height="48" rx="2" style="transition-delay:${(x + y) * 45}ms"/>${r === 0 ? '<path class="curtain" d="M0 0h18C16 20 10 34 0 42ZM46 0H28c2 20 8 34 18 42Z"/>' : deco[r] || '<path class="frame" d="M21.5 0h3v48h-3Z"/>'}</g>`;
   }));
   $('#windows').innerHTML = h;
-  const text = ['Заявку на поселення схвалено', 'Спільну кімнату заброньовано на 18:00', 'Нова заявка: протікає кран', 'Борги за місяць імпортовано', 'Створено новий гуртожиток'];
+  const text = T.notes;
   const parts = $$('.lit-part'), btns = $$('[data-role]'), note = $('#note'), out = $('#noteText');
   const pick = (n, first) => {
     btns.forEach((b, i) => b.setAttribute('aria-pressed', i === n));
@@ -154,17 +168,17 @@ const NS = 'http://www.w3.org/2000/svg';
     $$('[data-round]').forEach(o => o.setAttribute('aria-pressed', o === b));
   }));
   $$('[data-price]').forEach(b => b.addEventListener('click', () => {
-    if (sum >= goal) { msg.textContent = 'Ціль зібрано. Можна спорожнити й почати знову'; return; }
+    if (sum >= goal) { msg.textContent = T.full; return; }
     const price = +b.dataset.price, up = Math.ceil(price / step) * step, rest = up - price;
     sum = Math.min(goal, sum + rest);
     const want = Math.min(42, Math.ceil(sum / goal * 42));
     for (let i = n; i < want; i++) coin(i);
     n = want;
     sumEl.textContent = sum;
-    msg.textContent = sum >= goal ? 'Ціль зібрано!' : `${price} округлили до ${up}, у скарбничку пішло ${rest} грн`;
+    msg.textContent = sum >= goal ? T.done : T.saved(price, up, rest);
     scene.classList.toggle('full', sum >= goal);
   }));
-  $('#reset').addEventListener('click', () => { sum = n = 0; box.textContent = ''; sumEl.textContent = 0; msg.textContent = 'Купи щось, щоб почати збирати'; scene.classList.remove('full'); });
+  $('#reset').addEventListener('click', () => { sum = n = 0; box.textContent = ''; sumEl.textContent = 0; msg.textContent = T.start; scene.classList.remove('full'); });
 }
 
 /* ---------- Стрічки навичок розгортаються ---------- */
@@ -199,9 +213,9 @@ const NS = 'http://www.w3.org/2000/svg';
 
 /* ---------- Копіювання пошти ---------- */
 $('#copy').addEventListener('click', async e => {
-  const b = e.currentTarget, old = 'Скопіювати пошту';
-  try { await navigator.clipboard.writeText('anastasiialupashyna@gmail.com'); b.textContent = 'Скопійовано'; }
-  catch { getSelection().selectAllChildren($('.mail a')); b.textContent = 'Пошту виділено'; }
+  const b = e.currentTarget, old = T.copy;
+  try { await navigator.clipboard.writeText('anastasiialupashyna@gmail.com'); b.textContent = T.copied; }
+  catch { getSelection().selectAllChildren($('.mail a')); b.textContent = T.selected; }
   setTimeout(() => b.textContent = old, 2200);
 });
 }

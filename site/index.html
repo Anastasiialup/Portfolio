@@ -10,6 +10,9 @@
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#f3dede">
 <link rel="canonical" href="__SITE_URL__/">
+<link rel="alternate" hreflang="uk" href="__SITE_URL__/">
+<link rel="alternate" hreflang="en" href="__SITE_URL__/en/">
+<link rel="alternate" hreflang="x-default" href="__SITE_URL__/">
 <meta property="og:url" content="__SITE_URL__/">
 <meta property="og:image" content="__SITE_URL__/img/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -17,6 +20,7 @@
 <meta property="og:image:alt" content="Анастасія Лупашина, фулстек-розробниця">
 <meta property="og:type" content="profile">
 <meta property="og:locale" content="uk_UA">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:site_name" content="Анастасія Лупашина">
 <meta property="og:title" content="Лупашина Анастасія Андріївна - фулстек-розробниця">
 <meta property="og:description" content="Бекенд на Nest.js, фронтенд на Next.js. Мої проєкти, навички та контакти.">
@@ -84,6 +88,7 @@
       <a href="#dream">Мрії</a>
       <a href="#contact">Контакти</a>
     </nav>
+    <div class="lang" role="group" aria-label="Мова сайту"><span aria-current="true">UA</span><a id="lang" href="en/" lang="en" hreflang="en" aria-label="English version">EN</a></div>
     <button class="mode" id="mode" aria-pressed="false" aria-label="Вечірня версія" title="День або вечір"><svg viewBox="0 0 76 38" aria-hidden="true">
       <rect class="sky" width="76" height="38" rx="19"/>
       <g class="stars"><circle cx="16" cy="12" r="1.5"/><circle cx="28" cy="21" r="1.2"/><circle cx="36" cy="9" r="1.3"/><circle cx="22" cy="29" r="1"/></g>
@@ -133,7 +138,8 @@
         <p class="what">Система управління студентським гуртожитком, моя дипломна робота.</p>
         <p>Студенти, вахтери, майстри, бухгалтерія та адміністрація працюють в одному місці замість паперових заяв. Скани паспортів і довідок шифруються AES-256-GCM ще до того, як потраплять у сховище, а борг за проживання можна сплатити карткою через Stripe.</p>
         <p class="stack">Next.js 15, NestJS 10, Prisma, PostgreSQL на Neon, Zustand, Stripe, Telegram Bot API</p>
-        <p class="links"><a class="link" href="https://github.com/Anastasiialup/WebDorm">Код WebDorm на GitHub</a></p>
+        <p class="links"><a class="btn" href="https://webdorm.onrender.com/">Відкрити WebDorm</a> <a class="link" href="https://github.com/Anastasiialup/WebDorm">Код на GitHub</a></p>
+        <p class="wait">Перше відкриття може тривати до хвилини: сайт на безкоштовному сервері.</p>
       </div>
       <div class="scene">
         <div class="house">
@@ -256,7 +262,7 @@
         <div><dt>Бакалаврат</dt><dd>закінчила з червоним дипломом</dd></div>
         <div><dt>Практика EPAM</dt><dd>курс з фронтенду, зима 2025</dd></div>
       </dl>
-      <p>Моя дипломна - це WebDorm, той самий гуртожиток з вікнами вище. А ще я люблю бантики й усе миле, тож вони є навіть на цьому сайті.</p>
+      <p>Моя дипломна - це WebDorm, той самий гуртожиток з вікнами вище.</p>
     </div>
   </div>
 </section>
@@ -375,7 +381,14 @@
 </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Анастасія Лупашина</span><a href="#main">На початок</a></div></footer>
+<footer>
+  <div class="wrap">
+    <div class="tied" aria-hidden="true"><i></i><svg viewBox="-46 -30 92 62"><path d="M0 0C-10-19-38-27-42-12-45 5-20 9 0 0ZM0 0C10-19 38-27 42-12 45 5 20 9 0 0ZM-1 2C-6 14-12 20-20 27M1 2C6 14 12 20 20 27"/></svg><i></i></div>
+    <p class="name">Анастасія Лупашина</p>
+    <p class="place">© 2026, Чернігів, Україна</p>
+    <a class="up" href="#main" aria-label="На початок"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M5 9l5-5 5 5"/></svg></a>
+  </div>
+</footer>
 <script src="main.js" defer></script>
 </body>
 </html>

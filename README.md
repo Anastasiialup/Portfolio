@@ -2,7 +2,7 @@
 
 Привіт! Це мій сайт-візитка: [anastasiia-lupashyna.vercel.app](https://anastasiia-lupashyna.vercel.app/)
 
-Я зробила його, щоб знайти роботу і зібрати в одному місці свої проєкти, навички та контакти. Там же можна завантажити моє резюме українською або англійською.
+Я зробила його, щоб знайти роботу і зібрати в одному місці свої проєкти, навички та контакти. Там же можна завантажити моє резюме. Сайт є українською та [англійською](https://anastasiia-lupashyna.vercel.app/en/).
 
 ## Про мене
 
@@ -12,7 +12,7 @@
 
 ## Мої проєкти
 
-- [WebDorm](https://github.com/Anastasiialup/WebDorm) - система управління студентським гуртожитком, моя дипломна робота
+- [WebDorm](https://github.com/Anastasiialup/WebDorm) - система управління студентським гуртожитком, моя дипломна робота, [відкрити сайт](https://webdorm.onrender.com/)
 - [FinManager](https://github.com/Anastasiialup/Fin-Manager) - фінансовий планувальник, [відкрити сайт](https://fin-manager-sooty.vercel.app/)
 
 ## Шукаю роботу
