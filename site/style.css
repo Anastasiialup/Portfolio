@@ -40,9 +40,8 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 
 ::selection{background:var(--berry);color:#fff}
 :root{accent-color:var(--berry);caret-color:var(--berry)}
-#sum{font-variant-numeric:tabular-nums}
 /* відгук на натискання */
-:is(.btn,.roles button,.buys button,.mail button,.contact li a,.mode,.burger):active{transform:scale(.97)}
+:is(.btn,.roles button,.adds button,.mail button,.contact li a,.mode,.burger):active{transform:scale(.97)}
 .mode,.burger{transition:transform .16s var(--ease)}
 
 /* Скролбар у кольорах сайту */
@@ -177,22 +176,20 @@ h1 span{display:block}
 #jar{display:block;width:100%;max-width:21.25rem;margin:auto;overflow:visible}
 #jarBow{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.8);transition:transform .45s var(--ease),opacity .2s}
 .full #jarBow{opacity:1;transform:none}
-/* одна картка: покупки рядками, під ними сума */
-.jar-ui{background:var(--jar-card);border-radius:1.1rem;padding:1.4rem 1.4rem 1.2rem;box-shadow:0 1rem 2.5rem -1.6rem #2a301f99}
-.jar-title{font-size:1.125rem;font-weight:600;line-height:1.35;text-wrap:balance}
-.buys{display:grid;margin-top:.9rem;border-top:1.5px solid var(--jar-line)}
-.buys button{display:grid;grid-template-columns:1fr auto 3.6rem;align-items:center;gap:.9rem;min-height:3.1rem;padding:.3rem .4rem;border:0;border-bottom:1.5px solid var(--jar-line);background:none;text-align:left;transition:background-color .2s,transform .16s var(--ease)}
-.buys button:hover{background:var(--jar-line)}
-.buys b{font-weight:600}
-.buys span{color:var(--jar-soft)}
-.buys i{justify-self:end;font-style:normal;font-weight:600;padding:.15rem .7rem;border-radius:1rem;background:var(--leaf-btn);color:var(--leaf-text)}
-.saved{display:grid;grid-template-columns:1fr auto;align-items:end;gap:.2rem 1rem;margin-top:1rem}
-.total{font-size:1.0625rem;font-weight:500}
-.total b{font:400 2.4rem/1 var(--display);margin-right:.2rem}
-.reset{border:0;background:none;padding:.6rem 0 .2rem;font-size:.9375rem;font-weight:600;text-decoration:underline;text-underline-offset:4px}
-.meter{grid-column:1/-1;height:.55rem;margin-top:.35rem;border-radius:.3rem;background:var(--jar-line);overflow:hidden}
+/* картка цілі: скільки зібрано і скільки відкласти */
+.jar-ui{background:var(--jar-card);border-radius:1.1rem;padding:1.5rem 1.5rem 1rem;box-shadow:0 1rem 2.5rem -1.6rem #2a301f99}
+.jar-title{font:400 1.6rem/1.2 var(--display)}
+.total{margin-top:.7rem;font-size:1.0625rem;font-weight:500}
+.total b{font-size:1.75rem;font-weight:600;line-height:1;margin-right:.15rem;font-variant-numeric:tabular-nums}
+.meter{height:.7rem;margin-top:.6rem;border-radius:.35rem;background:var(--jar-line);overflow:hidden}
 .meter i{display:block;height:100%;border-radius:inherit;background:var(--leaf-btn);transform:scaleX(0);transform-origin:0 50%;transition:transform .6s var(--ease)}
-#jarMsg{grid-column:1/-1;font-size:.9375rem;line-height:1.4;min-height:1.4em;margin-top:.35rem;color:var(--jar-soft)}
+#jarMsg{margin-top:1.1rem;font-size:1rem;color:var(--jar-soft)}
+.adds{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.5rem}
+.adds button{min-height:3rem;padding:.3rem;border:0;border-radius:.8rem;background:var(--jar-line);font-weight:600;white-space:nowrap;transition:background-color .2s,color .2s,transform .16s var(--ease)}
+.adds button:hover{background:var(--leaf-btn);color:var(--leaf-text)}
+.full .adds button{opacity:.5}
+.reset{border:0;background:none;padding:.9rem 0 .6rem;font-size:.9375rem;font-weight:600;text-decoration:underline;text-underline-offset:4px;transition:opacity .2s}
+.reset:disabled{opacity:0}
 /* кнопка й посилання в кольорі розділу */
 .fin .btn{background:var(--leaf-btn);color:var(--leaf-text)}
 .fin .btn:hover{background:color-mix(in srgb,var(--leaf-btn) 86%,var(--leaf-text))}

@@ -6,13 +6,11 @@ const NS = 'http://www.w3.org/2000/svg';
 /* Тексти, які змінює скрипт, двома мовами */
 const T = document.documentElement.lang === 'en' ? {
   notes: ['Your housing application is approved', 'Common room booked for 18:00', 'New request: leaking tap', 'Monthly debts imported', 'New dormitory created'],
-  full: 'Goal reached, empty the jar first', done: 'Goal reached!', start: 'Click a purchase',
-  saved: (p, up, r) => `${p} rounded up to ${up}, ${r} UAH saved`,
+  done: 'All set, time to pack!', start: 'How much to put aside?', left: v => `${v} UAH to go. Add more?`,
   copy: 'Copy email', copied: 'Copied', selected: 'Email selected'
 } : {
   notes: ['Заявку на поселення схвалено', 'Спільну кімнату заброньовано на 18:00', 'Нова заявка: протікає кран', 'Борги за місяць імпортовано', 'Створено новий гуртожиток'],
-  full: 'Ціль уже зібрано, спорожніть банку', done: 'Ціль зібрано!', start: 'Натисніть на покупку',
-  saved: (p, up, r) => `${p} округлено до ${up}, решта ${r} грн`,
+  done: 'Зібрано, можна пакувати валізу!', start: 'Скільки відкласти?', left: v => `Лишилося ${v} грн. Відкласти ще?`,
   copy: 'Скопіювати пошту', copied: 'Скопійовано', selected: 'Пошту виділено'
 };
 
@@ -154,10 +152,15 @@ const T = document.documentElement.lang === 'en' ? {
 
 /* ---------- FinManager: скарбничка ---------- */
 {
-  const goal = 300, box = $('#coins'), sumEl = $('#sum'), msg = $('#jarMsg'), scene = $('.jar-scene');
-  const step = 100, fill = $('#fill');
+  const goal = 10000, box = $('#coins'), sumEl = $('#sum'), msg = $('#jarMsg'), scene = $('.jar-scene'), fill = $('#fill'), reset = $('#reset'), adds = $$('[data-add]');
+  const num = v => v.toLocaleString(document.documentElement.lang === 'en' ? 'en-US' : 'uk-UA');
   let sum = 0, n = 0;
-  const show = () => { sumEl.textContent = sum; fill.style.transform = `scaleX(${sum / goal})`; };
+  const show = () => {
+    const full = sum >= goal;
+    sumEl.textContent = num(sum); fill.style.transform = `scaleX(${sum / goal})`;
+    msg.textContent = full ? T.done : sum ? T.left(num(goal - sum)) : T.start;
+    scene.classList.toggle('full', full); adds.forEach(b => b.disabled = full); reset.disabled = !sum;
+  };
   const slot = i => { const row = Math.floor(i / 6), c = i % 6; return [62 + c * 34 + (row % 2 ? 9 : 0), 318 - row * 25 + (i * 7 % 5)]; };
   const coin = i => {
     const [x, y] = slot(i), g = document.createElementNS(NS, 'g');
@@ -165,18 +168,13 @@ const T = document.documentElement.lang === 'en' ? {
     box.append(g);
     if (!calm) g.animate([{ transform: `translateY(${-y - 30}px)`, easing: 'cubic-bezier(.5,0,.9,.6)' }, { transform: 'none', offset: .7, easing: 'ease-out' }, { transform: 'translateY(-14px)', offset: .84, easing: 'ease-in' }, { transform: 'none' }], { duration: 620, delay: (i - n) * 70, fill: 'backwards' });
   };
-  $$('[data-price]').forEach(b => b.addEventListener('click', () => {
-    if (sum >= goal) { msg.textContent = T.full; return; }
-    const price = +b.dataset.price, up = Math.ceil(price / step) * step, rest = up - price;
-    sum = Math.min(goal, sum + rest);
-    const want = Math.min(42, Math.ceil(sum / goal * 42));
+  adds.forEach(b => b.addEventListener('click', () => {
+    sum = Math.min(goal, sum + +b.dataset.add);
+    const want = Math.ceil(sum / goal * 42);
     for (let i = n; i < want; i++) coin(i);
-    n = want;
-    show();
-    msg.textContent = sum >= goal ? T.done : T.saved(price, up, rest);
-    scene.classList.toggle('full', sum >= goal);
+    n = want; show();
   }));
-  $('#reset').addEventListener('click', () => { sum = n = 0; box.textContent = ''; show(); msg.textContent = T.start; scene.classList.remove('full'); });
+  reset.addEventListener('click', () => { sum = n = 0; box.textContent = ''; show(); adds[0].focus({ preventScroll: true }); });
 }
 
 /* ---------- Стрічки навичок розгортаються ---------- */

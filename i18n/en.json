@@ -60,7 +60,6 @@
  "Підтягує виписки з Monobank або CSV, сам створює регулярні платежі й показує прогноз руху коштів на пів року. Починався як моноліт на Next.js, потім я розділила його на шлюз і два сервіси на NestJS та покрила 127 тестами.": "It imports statements from Monobank or CSV, creates recurring payments on its own and shows a six-month cash flow forecast. It started as a Next.js monolith, then I split it into a gateway and two NestJS services and covered it with 127 tests.",
  "Відкрити FinManager": "Open FinManager",
  "Скляна скарбничка з монетами": "Glass savings jar with coins",
- ">Спорожнити<": ">Empty the jar<",
  "Навчальні роботи": "Study projects",
  "Лабораторні та курсові, на яких я пробувала різні мови й фреймворки.": "Labs and coursework where I tried different languages and frameworks.",
  "Усі репозиторії на GitHub": "All repositories on GitHub",
@@ -101,11 +100,9 @@
  "<p class=\"name\">Анастасія Лупашина<": "<p class=\"name\">Anastasiia Lupashyna<",
  "© 2026, Чернігів, Україна": "© 2026, Chernihiv, Ukraine",
  "aria-label=\"На початок\"": "aria-label=\"Back to top\"",
- "Ціна округлюється до сотні, а решта падає в скарбничку": "The price is rounded up to the next hundred and the change drops into the jar",
- "aria-label=\"Покупки\"": "aria-label=\"Purchases\"",
- "<b>Кава</b><span>68 грн": "<b>Coffee</b><span>68 UAH",
- "<b>Кіно</b><span>214 грн": "<b>Cinema</b><span>214 UAH",
- "<b>Бантик</b><span>135 грн": "<b>Hair bow</b><span>135 UAH",
- "</b> з 300 грн": "</b> of 300 UAH",
- "Натисніть на покупку": "Click a purchase"
+ "Збираємо на подорож": "Saving for a trip",
+ "</b> з 10&nbsp;000 грн": "</b> of 10,000 UAH",
+ "Скільки відкласти?": "How much to put aside?",
+ "aria-label=\"Відкласти гроші\"": "aria-label=\"Put money aside\"",
+ "Почати спочатку": "Start over"
 }

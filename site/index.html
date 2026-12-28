@@ -192,18 +192,16 @@
           </svg>
         </div>
         <div class="jar-ui">
-          <p class="jar-title">Ціна округлюється до сотні, а решта падає в скарбничку</p>
-          <div class="buys" role="group" aria-label="Покупки">
-            <button data-price="68"><b>Кава</b><span>68 грн</span><i>+32</i></button>
-            <button data-price="214"><b>Кіно</b><span>214 грн</span><i>+86</i></button>
-            <button data-price="135"><b>Бантик</b><span>135 грн</span><i>+65</i></button>
+          <p class="jar-title">Збираємо на подорож</p>
+          <p class="total"><b id="sum">0</b> з 10&nbsp;000 грн</p>
+          <div class="meter"><i id="fill"></i></div>
+          <p id="jarMsg" aria-live="polite">Скільки відкласти?</p>
+          <div class="adds" role="group" aria-label="Відкласти гроші">
+            <button data-add="500">+500</button>
+            <button data-add="1000">+1000</button>
+            <button data-add="2500">+2500</button>
           </div>
-          <div class="saved">
-            <p class="total"><b id="sum">0</b> з 300 грн</p>
-            <button class="reset" id="reset">Спорожнити</button>
-            <div class="meter"><i id="fill"></i></div>
-            <p id="jarMsg" aria-live="polite">Натисніть на покупку</p>
-          </div>
+          <button class="reset" id="reset" disabled>Почати спочатку</button>
         </div>
       </div>
     </div>
