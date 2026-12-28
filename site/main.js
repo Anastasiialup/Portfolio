@@ -6,13 +6,13 @@ const NS = 'http://www.w3.org/2000/svg';
 /* Тексти, які змінює скрипт, двома мовами */
 const T = document.documentElement.lang === 'en' ? {
   notes: ['Your housing application is approved', 'Common room booked for 18:00', 'New request: leaking tap', 'Monthly debts imported', 'New dormitory created'],
-  full: 'Goal reached. Empty the jar to start again', done: 'Goal reached!', start: 'Buy something to start saving',
-  saved: (p, up, r) => `${p} rounded up to ${up}, ${r} UAH went into the jar`,
+  full: 'Goal reached, empty the jar first', done: 'Goal reached!', start: 'Click a purchase',
+  saved: (p, up, r) => `${p} rounded up to ${up}, ${r} UAH saved`,
   copy: 'Copy email', copied: 'Copied', selected: 'Email selected'
 } : {
   notes: ['Заявку на поселення схвалено', 'Спільну кімнату заброньовано на 18:00', 'Нова заявка: протікає кран', 'Борги за місяць імпортовано', 'Створено новий гуртожиток'],
-  full: 'Ціль зібрано. Можна спорожнити й почати знову', done: 'Ціль зібрано!', start: 'Купи щось, щоб почати збирати',
-  saved: (p, up, r) => `${p} округлили до ${up}, у скарбничку пішло ${r} грн`,
+  full: 'Ціль уже зібрано, спорожніть банку', done: 'Ціль зібрано!', start: 'Натисніть на покупку',
+  saved: (p, up, r) => `${p} округлено до ${up}, решта ${r} грн`,
   copy: 'Скопіювати пошту', copied: 'Скопійовано', selected: 'Пошту виділено'
 };
 
@@ -155,7 +155,9 @@ const T = document.documentElement.lang === 'en' ? {
 /* ---------- FinManager: скарбничка ---------- */
 {
   const goal = 300, box = $('#coins'), sumEl = $('#sum'), msg = $('#jarMsg'), scene = $('.jar-scene');
-  let sum = 0, step = 100, n = 0;
+  const step = 100, fill = $('#fill');
+  let sum = 0, n = 0;
+  const show = () => { sumEl.textContent = sum; fill.style.transform = `scaleX(${sum / goal})`; };
   const slot = i => { const row = Math.floor(i / 6), c = i % 6; return [62 + c * 34 + (row % 2 ? 9 : 0), 318 - row * 25 + (i * 7 % 5)]; };
   const coin = i => {
     const [x, y] = slot(i), g = document.createElementNS(NS, 'g');
@@ -163,10 +165,6 @@ const T = document.documentElement.lang === 'en' ? {
     box.append(g);
     if (!calm) g.animate([{ transform: `translateY(${-y - 30}px)`, easing: 'cubic-bezier(.5,0,.9,.6)' }, { transform: 'none', offset: .7, easing: 'ease-out' }, { transform: 'translateY(-14px)', offset: .84, easing: 'ease-in' }, { transform: 'none' }], { duration: 620, delay: (i - n) * 70, fill: 'backwards' });
   };
-  $$('[data-round]').forEach(b => b.addEventListener('click', () => {
-    step = +b.dataset.round;
-    $$('[data-round]').forEach(o => o.setAttribute('aria-pressed', o === b));
-  }));
   $$('[data-price]').forEach(b => b.addEventListener('click', () => {
     if (sum >= goal) { msg.textContent = T.full; return; }
     const price = +b.dataset.price, up = Math.ceil(price / step) * step, rest = up - price;
@@ -174,11 +172,11 @@ const T = document.documentElement.lang === 'en' ? {
     const want = Math.min(42, Math.ceil(sum / goal * 42));
     for (let i = n; i < want; i++) coin(i);
     n = want;
-    sumEl.textContent = sum;
+    show();
     msg.textContent = sum >= goal ? T.done : T.saved(price, up, rest);
     scene.classList.toggle('full', sum >= goal);
   }));
-  $('#reset').addEventListener('click', () => { sum = n = 0; box.textContent = ''; sumEl.textContent = 0; msg.textContent = T.start; scene.classList.remove('full'); });
+  $('#reset').addEventListener('click', () => { sum = n = 0; box.textContent = ''; show(); msg.textContent = T.start; scene.classList.remove('full'); });
 }
 
 /* ---------- Стрічки навичок розгортаються ---------- */

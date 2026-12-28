@@ -192,18 +192,18 @@
           </svg>
         </div>
         <div class="jar-ui">
-          <p class="jar-title">Решта з покупки падає в скарбничку</p>
-          <div class="round" role="group" aria-label="До скількох гривень округлювати">
-            <span>Округлювати до</span>
-            <button data-round="10" aria-pressed="false">10</button><button data-round="50" aria-pressed="false">50</button><button data-round="100" aria-pressed="true">100</button>
+          <p class="jar-title">Ціна округлюється до сотні, а решта падає в скарбничку</p>
+          <div class="buys" role="group" aria-label="Покупки">
+            <button data-price="68"><b>Кава</b><span>68 грн</span><i>+32</i></button>
+            <button data-price="214"><b>Кіно</b><span>214 грн</span><i>+86</i></button>
+            <button data-price="135"><b>Бантик</b><span>135 грн</span><i>+65</i></button>
           </div>
-          <div class="buys">
-            <button data-price="68">Кава, 68 грн</button>
-            <button data-price="214">Кіно, 214 грн</button>
-            <button data-price="135">Бантик, 135 грн</button>
+          <div class="saved">
+            <p class="total"><b id="sum">0</b> з 300 грн</p>
+            <button class="reset" id="reset">Спорожнити</button>
+            <div class="meter"><i id="fill"></i></div>
+            <p id="jarMsg" aria-live="polite">Натисніть на покупку</p>
           </div>
-          <p class="total" aria-live="polite"><b id="sum">0</b> з 300 грн <span id="jarMsg">Купи щось, щоб почати збирати</span></p>
-          <p class="small">Так працює одна з функцій застосунку. Ціни вигадані. <button class="reset" id="reset">Спорожнити</button></p>
         </div>
       </div>
     </div>
