@@ -1,0 +1,5 @@
+[
+  { "uk": { "title": "Перший сертифікат", "issuer": "Скоро", "note": "Цей сувій чекає на справжній сертифікат." }, "en": { "title": "First certificate", "issuer": "Coming soon", "note": "This scroll is waiting for a real certificate." } },
+  { "uk": { "title": "Другий сертифікат", "issuer": "Скоро", "note": "І цей теж. Місце вже готове." }, "en": { "title": "Second certificate", "issuer": "Coming soon", "note": "So is this one. Its place is ready." } },
+  { "uk": { "title": "Третій сертифікат", "issuer": "Скоро", "note": "Стрічку для нього вже дібрано." }, "en": { "title": "Third certificate", "issuer": "Coming soon", "note": "The ribbon is already picked out." } }
+]

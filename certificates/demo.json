@@ -1,0 +1,5 @@
+[
+  { "date": "2027", "uk": { "title": "Назва курсу", "issuer": "Хто видав", "note": "Зразок. Тут буде справжній сертифікат." }, "en": { "title": "Course name", "issuer": "Issued by", "note": "Sample. A real certificate will be here." }, "link": "https://anastasiia-lupashyna.vercel.app/" },
+  { "date": "2027", "uk": { "title": "Другий курс", "issuer": "Хто видав", "note": "Зразок. Можна вставити і фото сертифіката." }, "en": { "title": "Second course", "issuer": "Issued by", "note": "Sample. A photo works here too." } },
+  { "date": "2027", "uk": { "title": "Третій курс", "issuer": "Хто видав", "note": "Зразок. Кожен має свій колір стрічки." }, "en": { "title": "Third course", "issuer": "Issued by", "note": "Sample. Each one has its own ribbon colour." } }
+]

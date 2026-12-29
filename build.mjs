@@ -1,6 +1,7 @@
 // Збірка без залежностей: копіює site/ у dist/, вбудовує CSS у сторінку, робить англійську версію
 // та підставляє адресу сайту для SEO (canonical, Open Graph, sitemap, robots).
 import { cpSync, mkdirSync, rmSync, readFileSync, writeFileSync } from 'node:fs';
+import { certificates } from './certificates/section.mjs';
 
 const raw = process.env.SITE_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.URL || '';
 const url = raw && (raw.startsWith('http') ? raw : `https://${raw}`).replace(/\/+$/, '');
@@ -25,13 +26,24 @@ if (left) throw new Error(`Немає англійського переклад�
 en = en.replace(/\u0001(\d+)\u0002/g, (_, i) => marks[i])
   .replace(/((?:href|src)="|srcset="|, )(img\/|cv\/|main\.js|favicon\.(?:svg|ico)|site\.webmanifest|fonts\/)/g, '$1../$2');
 
-const finish = (html, styles) => {
+// Розділ «Сертифікати» поки схований. Щоб показати його на сайті, заміни false на true.
+const SHOW_CERTIFICATES = false;
+// CERTS=demo node build.mjs збирає сайт із зразками, щоб подивитися на розділ.
+const demo = process.env.CERTS === 'demo';
+const certs = SHOW_CERTIFICATES || demo ? JSON.parse(readFileSync(`certificates/${demo ? 'demo' : 'items'}.json`, 'utf8')) : [];
+
+const finish = (html, styles, lang) => {
+  const c = certificates(lang, certs);
+  if (c) {
+    styles += c.css;
+    html = html.replace('<section class="room"', () => c.html + '\n<section class="room"').replace('</body>', () => c.js + '</body>');
+  }
   html = html.replace('<link rel="stylesheet" href="style.css">', () => `<style>\n${styles}</style>`);
   return url ? html.replaceAll('__SITE_URL__', url) : html.split('\n').filter(l => !l.includes('__SITE_URL__')).join('\n');
 };
 mkdirSync('dist/en');
-writeFileSync('dist/index.html', finish(page, css));
-writeFileSync('dist/en/index.html', finish(en, css.replaceAll('url(fonts/', 'url(../fonts/')));
+writeFileSync('dist/index.html', finish(page, css, 'uk'));
+writeFileSync('dist/en/index.html', finish(en, css.replaceAll('url(fonts/', 'url(../fonts/'), 'en'));
 rmSync('dist/style.css');
 
 writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\n${url ? `\nSitemap: ${url}/sitemap.xml\n` : ''}`);
